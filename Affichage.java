@@ -17,11 +17,11 @@ public class Affichage extends Thread{
 	
 	public void run(){
 
-	    synchronized (exclusionMutuelle) { //section critique
-	    for (int i=0; i<texte.length(); i++){
-		    System.out.print(texte.charAt(i));
-		    try {sleep(100);} catch(InterruptedException e){};
+		synchronized (System.out) { //section critique
+				for (int i=0; i<texte.length(); i++){
+					System./*RC*/out/*RC*/.print(texte.charAt(i));
+					try {sleep(100);} catch(InterruptedException e){};
+				}
 		}
-	    }
 	}
 }
