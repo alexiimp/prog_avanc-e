@@ -7,11 +7,12 @@ import java.lang.String;
 public class Main {
 
 	public static void main(String[] args) {
+		Semaphore sem = new SemaphoreBinaire(1);
 		// TODO Auto-generated method stub
-		Affichage TA = new Affichage("AAA");
-		Affichage TB = new Affichage("BB");
-		Affichage TC = new Affichage("CCCC");
-		Affichage TD = new Affichage("DDD");
+		Affichage TA = new Affichage("AAA",sem);
+		Affichage TB = new Affichage("BB",sem);
+		Affichage TC = new Affichage("CCCC",sem);
+		Affichage TD = new Affichage("DDD",sem);
 
 		TA.start();
 		TC.start();
